@@ -7,7 +7,7 @@ Programa un robot equipado con sensor laser y con autolocalización (HAL.getOdom
 - Incorpora también mecanismos de saturación vistos en clase para que la inercia probabilística no sea excesiva.
 - Una prueba interesante en este ejercicio es que utilices tu técnica de construcción del mapa sobre HAL.getOdom2 y HAL.getOdom3, que tienen mayor ruido, y observes cómo se deteriora el mapa generado. Esta prueba ilustra muy bien la sensibilidad que tiene la calidad del mapa con la precisión de la localización disponible.
 
-[VÍDEO]
+[![[Unibotics] RoboticsAcademy - Laser Mapping - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1796295445/video_to_markdown/images/youtube--8pDsqMVAsv0-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=8pDsqMVAsv0&t=1s "[Unibotics] RoboticsAcademy - Laser Mapping - YouTube")
 
 ## API
 - Básicos: `import WebGUI, import HAL, import Frequency`.
@@ -80,9 +80,9 @@ La documentación del ejercicio indica que las medidas deben ser **independiente
 ### 6. Exploración
 La documentación propone cuatro tipos de exploración: aleatoria, siguiendo paredes, sistemática (cortacésped) y por fronteras. Se eligió la **exploración aleatoria** de la práctica 1, para construir la solución paso a paso. Es una máquina de estados con tres estados:
 - **FORWARD:** avanza a `1.4` m/s. Si detecta un obstáculo, pasa a retroceder.
-- **BACKWARD:** retrocede a `-0.4` m/s durante un número aleatorio de iteraciones (80–160, entre 1.6 y 3.2 s).
-- **TURNING:** gira en el sitio a `±1.5` rad/s, con sentido aleatorio, durante 150–300 iteraciones (entre 3 y 6 s), y vuelve a avanzar.
-
+- **BACKWARD:** retrocede a `-0.4` m/s durante un número aleatorio de iteraciones (80–160).
+- **TURNING:** gira en el sitio a `±1.5` rad/s, con sentido aleatorio, durante 50–300 iteraciones, y vuelve a avanzar.
+![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/M%C3%A1quina%20de%20estados%20para%20navegaci%C3%B3n%20inteligente.png)
 `BACKWARD` y `TURNING` comparten el mismo contador, porque los dos son estados temporizados que solo esperan a que se cumpla su duración.
 
 Para detectar obstáculos, `obstacle_ahead()` no mira un rango fijo de índices, sino un **pasillo** delante del robot: pasa cada impacto a coordenadas del robot (`adelante = d * cos(ángulo)`, `lateral = d * sin(ángulo)`) y comprueba si está a menos de **1 m** por delante y a menos de **0.5 m** (medio ancho del robot) hacia los lados.
@@ -94,13 +94,20 @@ Para detectar obstáculos, `obstacle_ahead()` no mira un rango fijo de índices,
 El robot se localiza con `HAL.getOdom()`, que acumula error con el tiempo. Los rayos se colocan en el mapa a partir de esa pose, así que cualquier error de la odometría se traslada directamente al mapa.
 
 ## Resultado
-### Vídeo de la solución:
-[VÍDEO]
+Se han realizado un total de cinco ejecuciones: tres en el entorno _small warehouse_ (con niveles de ruido low, medium y high) y dos en _warehouse_ (ambas con nivel low). Cada prueba tiene una **duración de dos minutos** aproximadamente. Este tiempo resulta suficiente para evaluar la **eficiencia en la construcción del mapa**. Cabe destacar que el efecto del ruido se aprecia principalmente en el panel izquierdo, donde se contrasta la posición real con la estimada por odometría (odom).
 
+### Vídeo de la solución:
+[![P5: Robot que se construye un mapa (de rejilla y probabilístico) en un almacen industrial - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1796296382/video_to_markdown/images/youtube--ZFi4uG-fYOo-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=ZFi4uG-fYOo "P5: Robot que se construye un mapa (de rejilla y probabilístico) en un almacen industrial - YouTube")
+
+A continuación, podemos ver una tabla comparativa entre las distintas ejecuciones:
 ### Prueba con odometría ruidosa:
 | Low Noise | Medium Noise | High Noise |
 |:---:|:---:|:---:|
-| [CAPTURA] | [CAPTURA] | [CAPTURA] |
+| ![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/low.png) | ![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/med.png) | ![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/high.png) |
+### Ejecución warehouse low noise:
+| Ejecución #1 | Ejecución #2 |
+|:---:|:---:|
+| ![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/ej1.png) | ![](https://github.com/manuelma14/unibotics-manuelma/blob/main/laser-mapping/img/ej2.png) |
 
 ## Conclusión
 La solución construye un mapa de ocupación probabilístico de la nave usando el modelo sensorial **axial** del láser y la **regla de Bayes** en forma de log-odds, que convierte la combinación de evidencias en una simple suma. La **saturación** entre 0.05 y 0.95 evita que las celdas acumulen una certeza excesiva, de modo que unas pocas lecturas bastan para corregirlas.
@@ -109,5 +116,4 @@ La solución construye un mapa de ocupación probabilístico de la nave usando e
 El ajuste de parámetros (probabilidades del modelo sensorial, límites de saturación, distancia y ancho del pasillo de obstáculos, velocidades y duraciones aleatorias de los estados) se hizo de forma **empírica**.
 
 
-Como limitación, la exploración es **aleatoria**: el robot no busca a propósito las zonas que aún no ha visitado, sino que las cubre por azar. Por eso tarda en llegar a los rincones y puede dejar zonas sin explorar. Además, la calidad del mapa depende por completo de la odometría: con ruido alto el mapa se deteriora.
-
+Como limitación, la exploración es aleatoria: el robot no busca a propósito las zonas que aún no ha visitado, sino que las cubre por azar. Por eso tarda en llegar a los rincones y puede dejar zonas sin explorar. Aun así, los resultados obtenidos en ejecuciones de apenas 2 o 3 minutos son **bastante sólidos y representativos**, y con un mayor tiempo de ejecución se lograría cubrir la totalidad del mapa. Además, la calidad del mapa depende por completo de la odometría: con ruido alto el mapa se deteriora.
