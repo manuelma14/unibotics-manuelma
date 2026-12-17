@@ -21,4 +21,8 @@ Blog de prácticas de Robótica Móvil en el entorno de Unibotics
 
 [![P5: Robot que se construye un mapa (de rejilla y probabilístico) en un almacen industrial - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1796296382/video_to_markdown/images/youtube--ZFi4uG-fYOo-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=ZFi4uG-fYOo "P5: Robot que se construye un mapa (de rejilla y probabilístico) en un almacen industrial - YouTube")
 
+- [P6 - Montecarlo](https://github.com/manuelma14/unibotics-manuelma/tree/main/montecarlo)
+
+[![P6: Localización de un robot usando el algoritmo de MonteCarlo adaptativo - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1797507201/video_to_markdown/images/youtube--APo5y31UGTw-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=APo5y31UGTw "P6: Localización de un robot usando el algoritmo de MonteCarlo adaptativo - YouTube")
+
 Realizado por Manuel Martínez Arranz (m.martineza.2024@alumnos.urjc.es)
