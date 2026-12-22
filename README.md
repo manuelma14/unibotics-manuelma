@@ -1,4 +1,13 @@
-# unibotics-manuelma
+# Unibotics (Python)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Mobile Robotics](https://img.shields.io/badge/Robotics-Mobile-5C6BC0?style=for-the-badge)
+![Navigation](https://img.shields.io/badge/Navigation-AMCL%20%7C%20GPP-6A1B9A?style=for-the-badge)
+![Obstacle Avoidance](https://img.shields.io/badge/Avoidance-VFF-00695C?style=for-the-badge)
+![FSM](https://img.shields.io/badge/Architecture-FSM-C62828?style=for-the-badge)
+![PID](https://img.shields.io/badge/Control-PID-D97706?style=for-the-badge)
+![Completed](https://img.shields.io/badge/Completed-2E7D32?style=for-the-badge&logo=checkmarx&logoColor=white)
+
 Blog de prácticas de Robótica Móvil en el entorno de Unibotics
 
 - [P1 - Basic vacuum cleaner](https://github.com/manuelma14/unibotics-manuelma/tree/main/basic-vacuum-cleaner)
